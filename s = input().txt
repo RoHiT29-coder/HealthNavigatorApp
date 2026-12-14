@@ -1,0 +1,33 @@
+s = input()
+arr = list(s)
+n = len(arr)
+
+# 1. Find peak
+peak = n - 2
+
+while peak >= 0 and arr[peak] >= arr[peak + 1]:
+    peak -= 1
+
+if peak == -1:
+    print("no answer")
+
+else:
+    # 2. Find greater element
+    j = n - 1
+
+    while arr[j] <= arr[peak]:
+        j -= 1
+
+    # 3. Swap
+    arr[peak], arr[j] = arr[j], arr[peak]
+
+    # 4. Reverse using two pointers
+    left = peak + 1
+    right = n - 1
+
+    while left < right:
+        arr[left], arr[right] = arr[right], arr[left]
+        left += 1
+        right -= 1
+
+    print("".join(arr))
